@@ -1,26 +1,33 @@
 # StudyFlow AI
 
-A responsive study-planning workspace built with React, TypeScript, and Vite.
+StudyFlow AI is a study-planning web app that helps students organize topics, prepare for exams, follow a timetable, and track study progress.
 
-## Run locally
+New to the app? Start with the **[Beginner's User Guide](USER_GUIDE.md)**.
 
-```bash
-npm install
-npm run dev
-```
+## Run StudyFlow on your computer
 
-## Current demo behavior
+1. Install [Node.js](https://nodejs.org/) (the LTS version is recommended).
+2. Download or clone this repository.
+3. Open a terminal in the project folder and run:
 
-- Dashboard, syllabus, planner, calendar, focus timer, assistant, analytics, examinations, and settings are interactive.
-- First-run setup collects a student name, academic level, next exam, study days, and daily hours, then routes the student to syllabus review.
-- Demo syllabus, exams, and study sessions are saved to this browser's `localStorage`.
-- Weekly study-hour charts use completed sessions in the saved study history.
-- Syllabus text can be pasted or loaded from a TXT file, analyzed into topics, reviewed, and confirmed before it is added. PDF, DOCX, and image upload controls are present, but file parsing is not connected in this demo.
-- The planner and study assistant use local rules and the saved demo data. Gemini, Supabase authentication, database persistence, and cloud sync are not configured.
-- The focus timer only marks a topic complete after the student explicitly confirms completion. Missed sessions can be confirmed, kept pending, or rescheduled.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-Local browser storage is not encrypted, synced, or isolated from other people using the same browser profile. Do not enter sensitive information until authentication, server-side authorization, and a privacy review are in place.
+4. Open the local URL printed in the terminal (usually `http://localhost:5173`).
 
-## Production integrations
+To create a production build, run `npm run build`.
 
-Production AI and persistence require server-side API routes or secure serverless functions. Keep Gemini credentials out of frontend code, and use Supabase Row Level Security and authenticated server-side access for student records. Add tested PDF/DOCX/image extraction before enabling those upload formats.
+## What you can do
+
+- Add syllabus topics and review the extracted topics before saving them.
+- Add exams and create a study timetable based on your selected days and daily study hours.
+- Mark sessions complete, or reschedule a missed session without removing its topic.
+- Use the focus timer, ask the study assistant questions, and review your progress.
+
+## Demo limitations
+
+This repository currently runs as a local demo. Your data is stored in your browser's `localStorage`; it is not encrypted, synced, or protected by user accounts. The planner and assistant use local rules, not Gemini. Supabase authentication/database integration and actual PDF, DOCX, or image syllabus extraction are not configured. Text can be pasted or loaded from a TXT file.
+
+Do not use this demo to store sensitive information. A production deployment needs secure authentication, server-side authorization, and a privacy review.
